@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next export --outdir dist",
+    "build": "next build",
     "export": "next export --outdir dist",
     "start": "next start",
     "lint": "eslint"
