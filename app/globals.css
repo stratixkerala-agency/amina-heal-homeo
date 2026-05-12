@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+
+  --color-background: #E0E5EC;
+  --color-accent: #6C63FF;
+  --color-secondary: #38B2AC;
+
+  --shadow-nm-extruded: 9px 9px 16px rgb(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5);
+  --shadow-nm-extruded-hover: 12px 12px 20px rgb(163, 177, 198, 0.7), -12px -12px 20px rgba(255, 255, 255, 0.6);
+  --shadow-nm-inset: inset 10px 10px 20px rgb(163, 177, 198, 0.7), inset -10px -10px 20px rgba(255, 255, 255, 0.6);
+
+  --radius-large-card: 32px;
+}
+
+@utility nm-extruded {
+  box-shadow: var(--shadow-nm-extruded);
+}
+
+@utility nm-extruded-hover {
+  transition: all 0.3s ease;
+  &:hover {
+    box-shadow: var(--shadow-nm-extruded-hover);
+    transform: translateY(-2px);
+  }
+}
+
+@utility nm-inset {
+  box-shadow: var(--shadow-nm-inset);
+}
+
+@utility nm-button-active {
+  &:active {
+    box-shadow: var(--shadow-nm-inset);
+    transform: scale(0.98);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-slate-700 font-body;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold text-slate-800;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
